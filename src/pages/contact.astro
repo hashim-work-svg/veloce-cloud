@@ -1,0 +1,86 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import ContactUs from '~/components/widgets/Contact.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: 'Contact',
+  description:
+    'Get in touch with Veloce Cloud solutions architects, enterprise sales, or 24/7 infrastructure support.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText
+    tagline="Contact Veloce Cloud"
+    title="Talk to an Edge Cloud Architect"
+    subtitle="Planning a multi-region migration, custom SLA, or high-volume deployment? Our engineering team responds within one business day."
+  />
+
+  <ContactUs
+    id="form"
+    title="Send us a message"
+    subtitle="Share your target latency, workload stack, or compliance requirements and we will tailor an architecture plan."
+    inputs={[
+      {
+        type: 'text',
+        name: 'name',
+        label: 'Full Name',
+      },
+      {
+        type: 'email',
+        name: 'email',
+        label: 'Work Email',
+      },
+    ]}
+    textarea={{
+      label: 'Workload & Architecture Notes',
+    }}
+    disclaimer={{
+      label:
+        'By submitting this form, you agree to Veloce Cloud processing your inquiry in accordance with our privacy policy.',
+    }}
+    description="Enterprise & architecture inquiries typically receive a response within 4 business hours."
+  />
+
+  <!-- Features2 Widget ************** -->
+
+  <Features2
+    title="Direct Channels"
+    items={[
+      {
+        title: 'Solutions Architecture',
+        description:
+          'Schedule a live review covering WireGuard VPC peering, region geofencing, and zero-downtime migration from Kubernetes or legacy PaaS.',
+      },
+      {
+        title: 'Enterprise Licensing',
+        description:
+          'Custom bandwidth commits, SAML SSO, dedicated PoP allocation, and AWS/GCP Marketplace private offers.',
+      },
+      {
+        title: '24/7 SRE Support',
+        description:
+          'Active Growth and Enterprise customers receive direct Slack Connect channels and priority incident escalation.',
+      },
+      {
+        title: 'Status & Network',
+        description: '324 Edge PoPs Operational · 99.999% SLA',
+        icon: 'tabler:activity',
+      },
+      {
+        title: 'Email',
+        description: 'architecture@veloce-cloud.dev',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Headquarters',
+        description: 'London · San Francisco · Berlin · Singapore',
+        icon: 'tabler:map-pin',
+      },
+    ]}
+  />
+</Layout>

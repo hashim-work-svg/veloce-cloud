@@ -1,0 +1,48 @@
+---
+// Font family is provided by Astro's native Fonts API (see `fonts` in
+// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+---
+
+<style is:inline>
+  :root {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: rgb(2 132 199);
+    --aw-color-secondary: rgb(3 105 161);
+    --aw-color-accent: rgb(79 70 229);
+
+    --aw-color-text-heading: rgb(15 23 42);
+    --aw-color-text-default: rgb(30 41 59);
+    --aw-color-text-muted: rgb(51 65 85 / 72%);
+    --aw-color-bg-page: rgb(248 250 252);
+
+    --aw-color-bg-page-dark: rgb(7 11 20);
+
+    ::selection {
+      background-color: rgb(186 230 253);
+      color: rgb(15 23 42);
+    }
+  }
+
+  .dark {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: rgb(14 165 233);
+    --aw-color-secondary: rgb(56 189 248);
+    --aw-color-accent: rgb(129 140 248);
+
+    --aw-color-text-heading: rgb(248 250 252);
+    --aw-color-text-default: rgb(226 232 240);
+    --aw-color-text-muted: rgb(148 163 184);
+    --aw-color-bg-page: rgb(7 11 20);
+
+    ::selection {
+      background-color: rgb(14 165 233 / 35%);
+      color: rgb(248 250 252);
+    }
+  }
+</style>

@@ -1,0 +1,234 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Prices from '~/components/widgets/Pricing.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Pricing',
+  description:
+    'Transparent edge infrastructure pricing from Veloce Cloud: free developer tier, high-velocity growth plans, and enterprise SLAs.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText
+    tagline="Pricing"
+    title="Predictable Edge Infrastructure Pricing"
+    subtitle="Start free across 320+ global PoPs. Scale seamlessly to billions of requests with zero surprise bandwidth bills."
+  />
+
+  <!-- Pricing Widget ******************* -->
+
+  <Prices
+    title="Choose your compute tier"
+    subtitle="Transparent monthly and annual plans with built-in DDoS protection"
+    prices={[
+      {
+        title: 'Developer',
+        subtitle: 'Optimal for personal projects & early prototypes',
+        price: { monthly: 0, yearly: 0 },
+        period: { monthly: 'per month', yearly: 'per year' },
+        items: [
+          { description: '10M global edge requests / month' },
+          { description: '100 GB Anycast bandwidth included' },
+          { description: 'Unlimited Git preview deployments' },
+          { description: 'Automated TLS & HTTP/3' },
+        ],
+        callToAction: {
+          text: 'Start Free',
+          href: '/contact',
+        },
+      },
+      {
+        title: 'Growth',
+        subtitle: 'Optimal for production SaaS & API teams',
+        price: { monthly: 49, yearly: 490 },
+        period: { monthly: 'per seat / mo', yearly: 'per seat / yr' },
+        note: 'Two months free on the annual plan',
+        highlight: true,
+        items: [
+          { description: '250M global edge requests / month' },
+          { description: '2 TB Anycast bandwidth included' },
+          { description: 'Distributed Edge KV & event queues' },
+          { description: 'Automated canary rollouts & instant rollback' },
+          { description: 'Priority 24/7 engineering support' },
+        ],
+        callToAction: {
+          text: 'Start 14-Day Trial',
+          href: '/contact',
+        },
+        hasRibbon: true,
+        ribbonTitle: 'popular',
+      },
+      {
+        title: 'Enterprise',
+        subtitle: 'Optimal for regulated & global-scale fleets',
+        price: { monthly: 299, yearly: 2990 },
+        period: { monthly: 'starting / mo', yearly: 'starting / yr' },
+        items: [
+          { description: 'Custom request & bandwidth commitments' },
+          { description: 'Dedicated WireGuard & cloud VPC peering' },
+          { description: 'SAML SSO, RBAC & 365-day audit logs' },
+          { description: '99.999% uptime SLA & solutions architect' },
+        ],
+        callToAction: {
+          text: 'Contact Sales',
+          href: '/contact',
+        },
+      },
+    ]}
+  />
+
+  <!-- Comparison Widget ************ -->
+
+  <Comparison
+    id="compare"
+    tagline="Compare plans"
+    title="Everything in each tier"
+    subtitle="Full infrastructure feature matrix across Developer, Growth, and Enterprise."
+    firstColumnLabel="Capabilities"
+    columns={[
+      { title: 'Developer', subtitle: '$0 / month', callToAction: { text: 'Start Free', href: '/contact' } },
+      {
+        title: 'Growth',
+        subtitle: '$49 / seat / mo',
+        highlight: true,
+        callToAction: { text: 'Start Trial', href: '/contact' },
+      },
+      { title: 'Enterprise', subtitle: 'Custom SLA', callToAction: { text: 'Talk to Sales', href: '/contact' } },
+    ]}
+    rows={[
+      { group: 'Edge Compute', label: 'Global PoP Coverage', values: ['324 PoPs', '324 PoPs', '324 PoPs + Dedicated'] },
+      { group: 'Edge Compute', label: 'Included Requests / mo', values: ['10M', '250M', 'Unlimited'] },
+      { group: 'Edge Compute', label: 'Git Preview Branches', values: ['Unlimited', 'Unlimited', 'Unlimited'] },
+      { group: 'Edge Compute', label: 'Custom Domains & TLS', values: [true, true, true] },
+      { group: 'Automation', label: 'Canary Rollouts & Rollback', values: [false, true, true] },
+      {
+        group: 'Automation',
+        label: 'OpenTelemetry Export',
+        description: 'Live streaming to Datadog, Grafana, or ClickHouse',
+        values: [false, true, true],
+      },
+      { group: 'Security', label: 'Programmable WAF & DDoS', values: ['Standard', 'Advanced', 'Custom Rules'] },
+      { group: 'Security', label: 'Private VPC Peering', values: [false, false, true] },
+      { group: 'Security', label: 'SAML SSO & Audit Logs', values: [false, false, '365 days'] },
+      { group: 'Support', label: 'Uptime SLA', values: ['99.9%', '99.99%', '99.999%'] },
+    ]}
+  />
+
+  <!-- Features3 Widget ************** -->
+
+  <Features3
+    title="Built-in billing guardrails"
+    subtitle="Every Veloce Cloud account includes predictable cost controls by default"
+    columns={2}
+    items={[
+      {
+        title: 'Zero Egress Shock',
+        description: 'Flat global bandwidth rates with zero cross-region replication fees between Veloce edge PoPs.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Configurable Spend Caps',
+        description: 'Set real-time Slack, PagerDuty, or email alerts at 50%, 80%, and 100% of your monthly budget.',
+        icon: 'tabler:shield-lock',
+      },
+      {
+        title: 'Instant Plan Switching',
+        description: 'Upgrade or downgrade seats and compute tiers at any time with automatic prorated billing.',
+        icon: 'tabler:chevrons-up',
+      },
+      {
+        title: '24/7 SRE Support',
+        description: 'Direct access to infrastructure engineers who build and operate the Veloce edge network.',
+        icon: 'tabler:headset',
+      },
+    ]}
+    classes={{ container: 'max-w-5xl' }}
+  />
+
+  <!-- Steps Widget ****************** -->
+
+  <Steps
+    title="Launch on Veloce Cloud in minutes"
+    tagline="Onboarding"
+    isReversed={true}
+    items={[
+      {
+        title: 'Create your workspace',
+        description: 'Sign in with GitHub or SSO and link your first repository in under 60 seconds.',
+        icon: 'tabler:number-1',
+      },
+      {
+        title: 'Verify preview URL',
+        description: 'Inspect your live edge deployment with real-time trace telemetry and latency checks.',
+        icon: 'tabler:number-2',
+      },
+      {
+        title: 'Attach custom domain',
+        description: 'Point your DNS record and Veloce provisions multi-region TLS certificates automatically.',
+        icon: 'tabler:number-3',
+      },
+      {
+        title: 'Scale effortlessly',
+        description: 'Let Anycast routing and autoscaling handle global traffic spikes without pager fatigue.',
+        icon: 'tabler:number-4',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+      alt: 'Cloud analytics and performance metrics',
+    }}
+  />
+
+  <!-- FAQs Widget ******************* -->
+
+  <FAQs
+    title="Pricing FAQs"
+    subtitle="Everything you need to know about Veloce Cloud billing, usage tiers, and enterprise agreements."
+    columns={1}
+    items={[
+      {
+        title: 'Do all plans include DDoS protection and SSL?',
+        description:
+          'Yes. Every plan—including the free Developer tier—ships with automated Anycast DDoS mitigation, HTTP/3, and managed TLS certificates.',
+      },
+      {
+        title: 'Is there a free trial for the Growth plan?',
+        description:
+          'Yes. You can test Growth features including canary rollouts, Edge KV, and OpenTelemetry streaming free for 14 days without a credit card.',
+      },
+      {
+        title: 'Can we switch between monthly and annual billing?',
+        description:
+          'Absolutely. Switch to annual billing anytime from your workspace settings to save two months per year.',
+      },
+      {
+        title: 'Do you support AWS Marketplace and GCP Marketplace billing?',
+        description:
+          'Yes. Enterprise customers can draw down existing AWS EDP or Google Cloud committed spend directly through Marketplace private offers.',
+      },
+    ]}
+  />
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    title="Ready to accelerate your global stack?"
+    subtitle="Deploy to 320+ edge locations today or schedule an architecture review with our cloud engineers."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Start Deploying Free',
+        href: '/contact',
+      },
+    ]}
+  />
+</Layout>

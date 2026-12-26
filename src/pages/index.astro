@@ -1,0 +1,505 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import SocialProof from '~/components/widgets/SocialProof.astro';
+import QuickStart from '~/components/widgets/QuickStart.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Prices from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE, METADATA, I18N } from 'astrowind:config';
+import favIconSvg from '~/assets/favicons/favicon.svg';
+
+const metadata = {
+  title: 'Veloce Cloud — Edge Infrastructure & Cloud Automation Platform',
+  ignoreTitleTemplate: true,
+};
+
+const organizationId = `${SITE?.site}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: SITE?.name,
+    url: SITE?.site,
+    inLanguage: I18N?.language,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: SITE?.name,
+    url: SITE?.site,
+    logo: new URL(favIconSvg.src, SITE?.site).toString(),
+    ...(METADATA?.twitter?.handle ? { sameAs: [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] } : {}),
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+
+  <!-- Hero Widget ******************* -->
+
+  <Hero
+    badge="Veloce Edge v4.2 · 320+ Global PoPs"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Deploy in 30 seconds',
+        href: '/pricing',
+        icon: 'tabler:bolt',
+      },
+      { text: 'Explore architecture', href: '#features' },
+    ]}
+  >
+    <Fragment slot="title">
+      Global Edge Cloud, <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-cyan-400 to-indigo-500">Zero Cold Starts</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      <span class="font-semibold text-slate-900 dark:text-white">Veloce Cloud</span> unifies global edge compute, declarative cloud automation, and instant multi-region failover so your services run within 15ms of every user.
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(65%_50%_at_50%_0%,rgb(14_165_233/0.16),transparent_70%),radial-gradient(40%_40%_at_85%_15%,rgb(99_102_241/0.12),transparent_65%)] dark:bg-[radial-gradient(65%_50%_at_50%_0%,rgb(14_165_233/0.22),transparent_70%),radial-gradient(40%_40%_at_85%_15%,rgb(99_102_241/0.18),transparent_65%)]"
+      >
+      </div>
+    </Fragment>
+
+    <Fragment slot="image">
+      <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 shadow-2xl shadow-sky-950/10 dark:shadow-sky-500/10 overflow-hidden text-left backdrop-blur">
+        <!-- Window Topbar -->
+        <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <span class="ml-3 text-xs font-mono text-slate-500 dark:text-slate-400">veloce-control-plane — prod-global-mesh</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-medium">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              All 324 Edge PoPs Healthy
+            </span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 font-mono">v4.2.1</span>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- KPI Strip + Traffic Chart -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-3.5">
+                <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Global P95 Latency</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-slate-900 dark:text-white">11.4ms</span>
+                  <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">-38%</span>
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-3.5">
+                <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Edge Throughput</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-slate-900 dark:text-white">4.82M</span>
+                  <span class="text-xs font-semibold text-sky-600 dark:text-sky-400">req/s</span>
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 p-3.5">
+                <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Mesh Uptime SLA</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-slate-900 dark:text-white">99.999%</span>
+                  <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">0 drops</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Latency & Routing Telemetry Chart -->
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 p-4">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Real-Time Anycast Edge Telemetry</span>
+                <span class="text-xs font-mono text-sky-600 dark:text-sky-400">us-east · eu-central · ap-tokyo · sa-east</span>
+              </div>
+              <svg viewBox="0 0 600 120" class="w-full h-28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Edge latency telemetry chart">
+                <defs>
+                  <linearGradient id="vc-area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.35"></stop>
+                    <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"></stop>
+                  </linearGradient>
+                  <linearGradient id="vc-line" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#06B6D4"></stop>
+                    <stop offset="50%" stop-color="#0EA5E9"></stop>
+                    <stop offset="100%" stop-color="#6366F1"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="30" x2="600" y2="30" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="65" x2="600" y2="65" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="100" x2="600" y2="100" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-dasharray="4 4"></line>
+                <path d="M0 84 C 60 72, 110 78, 170 52 C 230 28, 280 46, 340 34 C 400 22, 460 30, 520 18 L 600 14 L 600 120 L 0 120 Z" fill="url(#vc-area)"></path>
+                <path d="M0 84 C 60 72, 110 78, 170 52 C 230 28, 280 46, 340 34 C 400 22, 460 30, 520 18 L 600 14" stroke="url(#vc-line)" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="170" cy="52" r="4.5" fill="#06B6D4"></circle>
+                <circle cx="340" cy="34" r="4.5" fill="#0EA5E9"></circle>
+                <circle cx="520" cy="18" r="5" fill="#6366F1"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Deployment Pipeline Panel -->
+          <div class="lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-200 p-4 font-mono text-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-slate-400 pb-2.5 mb-2.5 border-b border-slate-800">
+                <span>DEPLOYMENT STREAM</span>
+                <span class="text-emerald-400">LIVE</span>
+              </div>
+              <div class="space-y-2 leading-relaxed">
+                <p><span class="text-sky-400">$</span> veloce deploy --edge --all</p>
+                <p class="text-slate-400">▸ Building WASM isolate bundle (142 KB)</p>
+                <p class="text-slate-400">▸ Signing attestation SHA-256 verified</p>
+                <p class="text-emerald-400">✓ Replicated to 324 PoPs in 1.8s</p>
+                <p class="text-emerald-400">✓ Canary shift 100% · 0 errors</p>
+                <p class="text-sky-300">→ https://api.veloce-cloud.dev</p>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 grid grid-cols-2 gap-2 text-[11px]">
+              <div class="bg-slate-800/80 rounded px-2.5 py-1.5">
+                <div class="text-slate-400">Cold Start</div>
+                <div class="text-white font-semibold">0.0 ms</div>
+              </div>
+              <div class="bg-slate-800/80 rounded px-2.5 py-1.5">
+                <div class="text-slate-400">Rollback</div>
+                <div class="text-emerald-400 font-semibold">Instant</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Fragment>
+  </Hero>
+
+  <!-- SocialProof Widget ************ -->
+
+  <SocialProof
+    id="proof"
+    classes={{ container: '!pb-14 md:!pb-20' }}
+    items={[
+      {
+        value: '320+',
+        label: 'global edge PoPs online',
+        icon: 'tabler:world',
+        color: 'text-sky-500',
+      },
+      { value: '11ms', label: 'median global p95 latency', icon: 'tabler:bolt', color: 'text-amber-400' },
+      { value: '99.999%', label: 'verified mesh uptime SLA', icon: 'tabler:shield-check', color: 'text-emerald-500' },
+    ]}
+  />
+
+  <!-- QuickStart Widget ************* -->
+
+  <QuickStart
+    id="quick-start"
+    classes={{ icon: 'bg-sky-600 dark:bg-sky-700' }}
+    tagline="Developer Velocity"
+    title="One command. Global edge production."
+    subtitle="Skip brittle Terraform glue and multi-region YAML sprawl. Push a container, Worker, or static app to 320+ PoPs in seconds."
+    commands={['npx @veloce-cloud/cli deploy --edge --region=global']}
+    items={[
+      {
+        title: 'Sub-2-second atomic rollouts',
+        description:
+          'Every deployment compiles into deterministic isolates and replicates globally with instant cryptographic rollback via <code>veloce rollback</code>.',
+        icon: 'tabler:terminal-2',
+      },
+      {
+        title: 'Declarative infra-as-code built in',
+        description:
+          'Define edge routing, KV state, cron triggers, and autoscaling budgets in a single typed <code>veloce.config.ts</code> file.',
+        icon: 'tabler:code',
+      },
+      {
+        title: 'SOC 2 Type II & Zero-Trust Mesh',
+        description:
+          'Automatic mTLS between regions, hardware-isolated sandboxes, and real-time DDoS mitigation included on every tier.',
+        icon: 'tabler:shield-lock',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(60%_55%_at_15%_20%,rgb(14_165_233/0.20),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(99_102_241/0.18),transparent_65%)] dark:bg-[radial-gradient(60%_55%_at_15%_20%,rgb(14_165_233/0.22),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(99_102_241/0.18),transparent_65%)]"
+      >
+      </div>
+    </Fragment>
+  </QuickStart>
+
+  <!-- Features Widget *************** -->
+
+  <Features
+    id="features"
+    tagline="Platform Architecture"
+    title="Everything required to operate at global scale"
+    subtitle="Purpose-built primitives for low-latency APIs, AI inference routing, distributed state, and automated cloud operations."
+    items={[
+      {
+        title: 'Zero-Cold-Start Edge Compute',
+        description:
+          'Run TypeScript, Rust, and WebAssembly workloads inside lightweight V8 & Firecracker micro-isolates with sub-millisecond startup.',
+        icon: 'tabler:cpu',
+      },
+      {
+        title: 'Automated Multi-Region Failover',
+        description:
+          'Health-checked Anycast BGP routing continuously steers traffic around regional brownouts with zero manual intervention.',
+        icon: 'tabler:arrows-right-left',
+      },
+      {
+        title: 'GitOps Preview Environments',
+        description:
+          'Every pull request automatically spins up an isolated, production-parity edge URL with seeded ephemeral databases.',
+        icon: 'tabler:git-branch',
+      },
+      {
+        title: 'Distributed Edge KV & Queues',
+        description:
+          'Replicate session tokens, feature flags, and event streams globally with configurable consistency and millisecond reads.',
+        icon: 'tabler:database',
+      },
+      {
+        title: 'Real-Time OpenTelemetry Streams',
+        description:
+          'Inspect per-request traces, structured logs, and flame graphs live or pipe directly to Datadog, Grafana, and ClickHouse.',
+        icon: 'tabler:activity',
+      },
+      {
+        title: 'Programmable WAF & DDoS Shield',
+        description:
+          'Absorb volumetric Layer 3/4/7 attacks at the network perimeter with programmable rate limiting and bot scoring.',
+        icon: 'tabler:shield-check',
+      },
+    ]}
+  />
+
+  <!-- Content Widget **************** -->
+
+  <Content
+    isReversed
+    tagline="Cloud Automation"
+    title="Replace fragile scripts with self-healing infrastructure"
+    items={[
+      {
+        title: 'Policy-driven autoscaling',
+        description:
+          'Scale compute from zero to millions of concurrent connections based on live queue depth, p95 latency, or custom Prometheus metrics.',
+      },
+      {
+        title: 'Immutable canary deployments',
+        description:
+          'Shift 5% → 25% → 100% traffic automatically while Veloce monitors error budgets and reverts on anomaly detection.',
+      },
+      {
+        title: 'Multi-cloud private peering',
+        description:
+          'Bridge AWS, GCP, and bare-metal VPCs over encrypted WireGuard backbones with unified DNS and secret rotation.',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80',
+      alt: 'High-density cloud server infrastructure',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Engineered for zero-downtime teams</h3>
+      Ship twenty times a day with automated guardrails that protect every region.
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-sky-50/70 dark:bg-slate-900/40"></div>
+    </Fragment>
+  </Content>
+
+  <!-- Steps Widget ****************** -->
+
+  <Steps
+    id="steps"
+    title="From repository to 320+ global edge nodes in three steps."
+    items={[
+      {
+        title: 'Step 1: <span class="font-medium">Connect your Git repository</span>',
+        description:
+          'Link GitHub or GitLab with one click. Veloce automatically detects Astro, Next.js, Go, Rust, and Docker workloads with zero boilerplate.',
+        icon: 'tabler:git-merge',
+      },
+      {
+        title: 'Step 2: <span class="font-medium">Configure edge policies in code</span>',
+        description:
+          'Declare region pinning, cache rules, secret bindings, and canary thresholds directly inside your repository alongside application code.',
+        icon: 'tabler:adjustments-horizontal',
+      },
+      {
+        title: 'Step 3: <span class="font-medium">Deploy & observe globally</span>',
+        description:
+          'Push to main and watch Veloce distribute signed artifacts across six continents with real-time latency telemetry and instant rollback.',
+        icon: 'tabler:rocket',
+      },
+      {
+        title: 'Live at the edge!',
+        icon: 'tabler:check',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Global edge network connectivity visualization',
+    }}
+  />
+
+  <!-- Pricing Widget **************** -->
+
+  <Prices
+    id="pricing"
+    tagline="Transparent Pricing"
+    title="Predictable infrastructure pricing that scales with you"
+    subtitle="Start free on the global edge network. Upgrade when your traffic and compliance needs grow."
+    prices={[
+      {
+        title: 'Developer',
+        subtitle: 'For side projects, prototypes & indie launches',
+        price: { monthly: 0, yearly: 0 },
+        period: { monthly: 'forever free', yearly: 'forever free' },
+        items: [
+          { description: '10M edge requests / month included' },
+          { description: 'Instant Git preview environments' },
+          { description: 'Automatic TLS & Anycast DNS' },
+          { description: 'Real-time log streaming (24h retention)' },
+        ],
+        callToAction: {
+          text: 'Start Free',
+          href: '/pricing',
+        },
+      },
+      {
+        title: 'Growth',
+        subtitle: 'For high-velocity product & SaaS teams',
+        price: { monthly: 49, yearly: 490 },
+        period: { monthly: 'per seat / mo', yearly: 'per seat / yr' },
+        note: 'Two months free on annual billing',
+        highlight: true,
+        items: [
+          { description: '250M edge requests / month included' },
+          { description: 'Automated canary rollouts & instant rollback' },
+          { description: 'Distributed Edge KV & event queues' },
+          { description: 'OpenTelemetry export & 30-day traces' },
+          { description: 'Priority 24/7 engineering support' },
+        ],
+        callToAction: {
+          text: 'Deploy Growth',
+          href: '/pricing',
+        },
+        hasRibbon: true,
+        ribbonTitle: 'popular',
+      },
+      {
+        title: 'Enterprise',
+        subtitle: 'For mission-critical & regulated workloads',
+        price: { monthly: 299, yearly: 2990 },
+        period: { monthly: 'starting / mo', yearly: 'starting / yr' },
+        items: [
+          { description: 'Unlimited edge bandwidth & custom PoP pinning' },
+          { description: 'Dedicated private WireGuard & AWS/GCP peering' },
+          { description: 'SAML SSO, RBAC & 365-day audit logs' },
+          { description: '99.999% SLA with dedicated solutions architect' },
+        ],
+        callToAction: {
+          text: 'Talk to Sales',
+          href: '/contact',
+        },
+      },
+    ]}
+  />
+
+  <!-- FAQs Widget ******************* -->
+
+  <FAQs
+    id="faqs"
+    title="Frequently Asked Questions"
+    subtitle="Answers to the most common architecture, security, and migration questions from engineering teams evaluating Veloce Cloud."
+    tagline="FAQs"
+    schema
+    items={[
+      {
+        title: 'How does Veloce Cloud achieve zero cold starts?',
+        description:
+          'Veloce compiles serverless functions into pre-warmed V8 isolates and lightweight microVMs distributed across all 320+ edge PoPs. Requests execute during the TLS handshake, eliminating traditional container boot latency.',
+      },
+      {
+        title: 'Can we keep our existing databases in AWS or GCP?',
+        description:
+          'Yes. Veloce connects securely to RDS, Cloud SQL, Neon, PlanetScale, and self-hosted clusters over private WireGuard tunnels with built-in edge connection pooling and read-replica routing.',
+      },
+      {
+        title: 'What happens if an entire cloud region experiences an outage?',
+        description:
+          'Our Anycast BGP mesh detects degraded PoPs within 500 milliseconds and automatically reroutes traffic to the next-closest healthy region with zero DNS propagation delay.',
+      },
+      {
+        title: 'Is Veloce Cloud compliant with SOC 2, HIPAA, and GDPR?',
+        description:
+          'Yes. Veloce is SOC 2 Type II certified and supports strict data residency controls (EU-only, US-only, or custom region geofencing) plus BAA agreements on Enterprise plans.',
+      },
+      {
+        title: 'How does pricing scale if we experience a sudden traffic spike?',
+        description:
+          'We never throttle or take your site offline during a surge. You can configure soft spending alerts or hard caps, and overage bandwidth is billed transparently at flat wholesale rates.',
+      },
+      {
+        title: 'How long does migrating from another PaaS or Kubernetes take?',
+        description:
+          'Most teams ship their first production service in under 15 minutes using our CLI auto-detector, with zero vendor lock-in thanks to standard Docker, Web Fetch API, and OpenTelemetry support.',
+      },
+    ]}
+  />
+
+  <!-- Stats Widget ****************** -->
+
+  <Stats
+    id="stats"
+    countUp
+    stats={[
+      { title: 'Global Edge PoPs', amount: '324' },
+      { title: 'Requests / Day', amount: '42B+' },
+      { title: 'Median Latency', amount: '11ms' },
+      { title: 'Uptime SLA', amount: '99.999%' },
+    ]}
+  />
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Start Deploying Free',
+        href: '/pricing',
+        icon: 'tabler:bolt',
+      },
+      {
+        text: 'View Services',
+        href: '/services',
+      },
+    ]}
+  >
+    <Fragment slot="title">
+      Ship faster at the <span class="text-sky-600 dark:text-sky-400">global edge</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Deploy your first workload across 320+ PoPs in under 30 seconds. <br class="hidden md:inline" />No credit card required to get started.
+    </Fragment>
+  </CallToAction>
+</Layout>

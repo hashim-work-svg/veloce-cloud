@@ -1,0 +1,217 @@
+---
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Projects from '~/components/widgets/Projects.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+const metadata = {
+  title: 'Services',
+  description:
+    'Veloce Cloud platform services: global edge compute, automated multi-region failover, Kubernetes fleet management, and AI inference routing.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero Widget ******************* -->
+
+  <Hero
+    tagline="Cloud Services"
+    title="Edge Infrastructure Built for High-Velocity Teams"
+    subtitle="From zero-cold-start WebAssembly workers to multi-cloud Kubernetes automation, Veloce Cloud eliminates operational drag across every layer of your stack."
+    actions={[
+      { variant: 'primary', text: 'View Pricing', href: '/pricing' },
+      { text: 'Talk to an Architect', href: '/contact' },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1740&q=80',
+      alt: 'Veloce Cloud global edge data center',
+    }}
+  />
+
+  <!-- Features2 Widget ************** -->
+
+  <Features2
+    title="Core Platform Capabilities"
+    subtitle="Composable infrastructure modules engineered to work together seamlessly."
+    columns={3}
+    items={[
+      {
+        title: 'Edge Workers & WASM',
+        description:
+          'Execute serverless TypeScript, Go, and Rust workloads across 324 global PoPs with 0ms cold starts and isolated memory protection.',
+        icon: 'tabler:cpu',
+      },
+      {
+        title: 'Managed Kubernetes Fleet',
+        description:
+          'Provision self-healing multi-region clusters with automated node right-sizing, zero-downtime upgrades, and unified service mesh.',
+        icon: 'tabler:server-2',
+      },
+      {
+        title: 'Edge AI Inference Gateway',
+        description:
+          'Route LLM and embedding traffic with semantic caching, token rate limits, and automatic model failover across GPU regions.',
+        icon: 'tabler:sparkles',
+      },
+      {
+        title: 'Global Edge KV & SQLite',
+        description:
+          'Store low-latency session state, auth tokens, and read-heavy datasets close to users with automatic multi-region replication.',
+        icon: 'tabler:database',
+      },
+      {
+        title: 'Zero-Downtime CI/CD',
+        description:
+          'Automated preview environments, progressive canary traffic shifting, and one-click cryptographic rollbacks on every commit.',
+        icon: 'tabler:git-branch',
+      },
+      {
+        title: 'Edge WAF & Bot Defense',
+        description:
+          'Inspect and mitigate malicious traffic at the perimeter using programmable security rules and real-time anomaly scoring.',
+        icon: 'tabler:shield-check',
+      },
+    ]}
+  />
+
+  <!-- Content Widget **************** -->
+
+  <Content
+    isReversed
+    items={[
+      {
+        title: 'Deterministic Builds',
+        description:
+          'Every release produces a signed, immutable artifact verifiable from commit hash to production edge node.',
+        icon: 'tabler:lock-check',
+      },
+      {
+        title: 'Live Trace Telemetry',
+        description:
+          'Stream OpenTelemetry traces, p99 latency histograms, and structured logs directly to your observability stack.',
+        icon: 'tabler:activity',
+      },
+      {
+        title: 'Private Cloud Peering',
+        description:
+          'Connect edge compute to existing AWS, GCP, and on-prem databases over encrypted WireGuard tunnels.',
+        icon: 'tabler:network',
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80',
+      alt: 'Engineering operations team monitoring deployments',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Built for Mission-Critical Reliability</h3>
+      Engineered by distributed systems veterans to keep your APIs fast and resilient under peak load.
+    </Fragment>
+  </Content>
+
+  <!-- Projects Widget *************** -->
+
+  <Projects
+    id="work"
+    tagline="Customer Outcomes"
+    title="Production Case Studies"
+    subtitle="How fast-growing engineering teams reduced latency and cut cloud operations overhead with Veloce Cloud."
+    items={[
+      {
+        title: 'FinStream Real-Time Payments',
+        description:
+          'Migrated 40+ payment authorization microservices to Veloce Edge Workers with strict EU/US regional data residency.',
+        image: {
+          src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+          alt: 'Real-time financial telemetry dashboard',
+        },
+        tags: ['FinTech', 'Edge Compute'],
+        result: '-62% checkout p95 latency',
+      },
+      {
+        title: 'Kinetix AI Studio',
+        description:
+          'Deployed Veloce AI Inference Gateway with semantic caching and automatic multi-provider failover across 18M daily prompts.',
+        image: {
+          src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+          alt: 'AI hardware and circuit infrastructure',
+        },
+        tags: ['AI Infrastructure', 'Anycast'],
+        result: '41% lower inference spend',
+      },
+      {
+        title: 'NordicCommerce Global Storefront',
+        description:
+          'Consolidated 14 regional Kubernetes clusters into Veloce automated edge routing ahead of peak Black Friday traffic.',
+        image: {
+          src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+          alt: 'E-commerce performance analytics',
+        },
+        tags: ['E-Commerce', 'Multi-Region'],
+        result: '100% uptime at 1.4M req/s',
+      },
+    ]}
+  />
+
+  <!-- Testimonials Widget *********** -->
+
+  <Testimonials
+    title="Trusted by Engineering Leaders"
+    testimonials={[
+      {
+        testimonial:
+          'Moving our API gateway to Veloce Cloud cut global p95 latency from 180ms to 14ms in a single afternoon, and our on-call alerts dropped by half.',
+        rating: 5,
+        name: 'Elena Rostova',
+        job: 'VP of Infrastructure, FinStream',
+        image: {
+          src: 'https://images.unsplash.com/photo-1618835962148-cf177563c6c0?auto=format&fit=crop&w=600&q=80',
+          alt: 'Elena Rostova',
+        },
+      },
+      {
+        testimonial:
+          'Preview environments on every PR with zero cold starts transformed how our frontend and backend engineers collaborate. Deployment feels instantaneous.',
+        rating: 5,
+        name: 'Marcus Chen',
+        job: 'Principal Platform Engineer, Kinetix AI',
+        image: {
+          src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+          alt: 'Marcus Chen',
+        },
+      },
+      {
+        testimonial:
+          'Predictable bandwidth pricing and built-in WireGuard peering let us modernize our legacy cloud estate without rewriting our core PostgreSQL clusters.',
+        rating: 5,
+        name: 'Hannah Lindqvist',
+        job: 'CTO, NordicCommerce',
+        image: {
+          src: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80',
+          alt: 'Hannah Lindqvist',
+        },
+      },
+    ]}
+  />
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Explore Pricing',
+        href: '/pricing',
+      },
+      {
+        text: 'Contact Engineering',
+        href: '/contact',
+      },
+    ]}
+    title="Ready to modernize your cloud architecture?"
+    subtitle="Start deploying on the Veloce global edge mesh or book a custom migration workshop."
+  />
+</Layout>

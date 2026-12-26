@@ -1,0 +1,169 @@
+---
+import Features2 from '~/components/widgets/Features2.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Team from '~/components/widgets/Team.astro';
+import Timeline from '~/components/widgets/Timeline.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+const metadata = {
+  title: 'About Veloce Cloud',
+  description:
+    'Meet the distributed systems engineers behind Veloce Cloud—building fast, automated global edge infrastructure.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero Widget ******************* -->
+
+  <Hero
+    tagline="About Veloce Cloud"
+    image={{
+      src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1740&q=80',
+      alt: 'Veloce Cloud distributed engineering team',
+    }}
+  >
+    <Fragment slot="title">
+      Building the fastest <span class="text-sky-600 dark:text-sky-400">edge cloud</span> for modern engineering teams
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Veloce Cloud was founded on a simple conviction: running software globally should feel as fast and effortless as running it on localhost.
+    </Fragment>
+  </Hero>
+
+  <!-- Stats Widget ****************** -->
+
+  <Stats
+    title="Veloce Cloud in numbers"
+    stats={[
+      { title: 'Global PoPs', amount: '324' },
+      { title: 'Countries Served', amount: '118' },
+      { title: 'Engineering Teams', amount: '14K+' },
+      { title: 'Uptime SLA', amount: '99.999%' },
+    ]}
+  />
+
+  <!-- Steps2 Widget ****************** -->
+
+  <Steps2
+    title="Our Engineering Principles"
+    subtitle="Every architecture decision at Veloce Cloud starts with developer speed, operational transparency, and resilience."
+    items={[
+      {
+        title: 'Latency is a feature',
+        description:
+          'Every millisecond saved compounds into higher conversion, better user trust, and tighter feedback loops for developers.',
+      },
+      {
+        title: 'Boringly reliable by design',
+        description:
+          'Immutable artifacts, automated canary rollbacks, and multi-region Anycast failover turn high-stakes releases into routine events.',
+      },
+      {
+        title: 'Zero lock-in standards',
+        description:
+          'We build on open standards—WebAssembly, Docker, OpenTelemetry, and WireGuard—so your workloads always stay portable.',
+      },
+    ]}
+  />
+
+  <!-- Timeline Widget **************** -->
+
+  <Timeline
+    id="history"
+    tagline="Milestones"
+    title="How Veloce Cloud grew"
+    subtitle="From a lightweight Anycast routing prototype to a global edge automation platform."
+    layout="alternate"
+    items={[
+      {
+        date: '2023',
+        title: 'First 40 Edge PoPs Online',
+        description: 'Launched our initial zero-cold-start V8 isolate runtime across North America and Europe.',
+        icon: 'tabler:rocket',
+      },
+      {
+        date: '2024',
+        title: 'Global Edge KV & Automated Canaries',
+        description: 'Introduced distributed low-latency state replication and GitOps preview branches for enterprise teams.',
+        icon: 'tabler:database',
+      },
+      {
+        date: '2025',
+        title: 'SOC 2 Type II & 250+ PoP Expansion',
+        description: 'Expanded across APAC, LATAM, and Middle East IXPs while achieving full enterprise security certification.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        date: '2026',
+        title: 'Veloce Edge v4.2 Mesh',
+        description: 'Surpassed 324 active global PoPs, sub-15ms median routing, and integrated Edge AI inference gateways.',
+        icon: 'tabler:sparkles',
+        highlight: true,
+      },
+    ]}
+  />
+
+  <!-- Team Widget ******************** -->
+
+  <Team
+    id="team"
+    tagline="Leadership"
+    title="Meet the engineering team"
+    subtitle="Distributed across London, San Francisco, Berlin, and Singapore."
+    members={[
+      {
+        name: 'Alicia Rivera',
+        role: 'Co-Founder & CEO',
+        image: {
+          src: 'https://images.unsplash.com/photo-1618835962148-cf177563c6c0?auto=format&fit=crop&w=800&q=80',
+          alt: 'Alicia Rivera',
+        },
+        bio: 'Former principal networking architect scaling global Anycast backbones.',
+      },
+      {
+        name: 'Daniel Okafor',
+        role: 'Co-Founder & CTO',
+        image: {
+          src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
+          alt: 'Daniel Okafor',
+        },
+        bio: 'Distributed systems researcher focused on microVM isolation and WASM runtimes.',
+      },
+      {
+        name: 'Mei Tanaka',
+        role: 'VP of Product Design',
+        image: {
+          src: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80',
+          alt: 'Mei Tanaka',
+        },
+        bio: 'Designs developer consoles, telemetry visualizations, and CLI ergonomics.',
+      },
+      {
+        name: 'Jonas Weber',
+        role: 'Head of Reliability Engineering',
+        image: {
+          src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+          alt: 'Jonas Weber',
+        },
+        bio: 'Leads 24/7 global SRE operations and automated regional failover drills.',
+      },
+    ]}
+  />
+
+  <!-- Features2 Widget ************** -->
+
+  <Features2
+    title="Global Engineering Hubs"
+    tagline="Locations"
+    columns={4}
+    items={[
+      { title: 'London', description: 'EMEA Network Operations & Core Routing' },
+      { title: 'San Francisco', description: 'Runtime Engineering & Developer Experience' },
+      { title: 'Berlin', description: 'Security, Compliance & Telemetry Systems' },
+      { title: 'Singapore', description: 'APAC Edge Infrastructure & SRE' },
+    ]}
+  />
+</Layout>

@@ -1,0 +1,36 @@
+---
+// Thin announcement bar above the header.
+export interface Props {
+  badge?: string;
+  text?: string;
+  href?: string;
+  showStars?: boolean;
+}
+
+const {
+  badge = 'RELEASE v4.2',
+  text = 'Veloce Edge Mesh now delivers sub-15ms global routing across 320+ PoPs »',
+  href = '/services',
+  showStars = false,
+} = Astro.props;
+---
+
+<div
+  class="text-sm bg-slate-950 text-slate-200 dark:bg-slate-900/90 dark:border-b dark:border-slate-800 dark:text-slate-300 hidden lg:flex items-center justify-center gap-2 overflow-hidden px-3 py-2 relative text-ellipsis whitespace-nowrap"
+>
+  {
+    badge && (
+      <span class="bg-sky-500/20 border border-sky-400/30 text-sky-300 font-semibold px-2 py-0.5 rounded text-xs tracking-wide inline-block">
+        {badge}
+      </span>
+    )
+  }
+  {
+    text &&
+      (href ? (
+        <a href={href} class="text-slate-200 hover:text-sky-300 hover:underline font-medium transition-colors" set:html={text} />
+      ) : (
+        <span class="text-slate-200 font-medium" set:html={text} />
+      ))
+  }
+</div>
